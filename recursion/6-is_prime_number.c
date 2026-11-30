@@ -23,7 +23,7 @@ int check_prime(int n, int i)
 }
 
 /**
- * is_prime_number - returns 1 if the input integer is a prime number, otherwise return 0
+ * is_prime_number - checks if an integer is a prime number
  * @n: the number to check
  *
  * Return: 1 if n is prime, 0 otherwise
