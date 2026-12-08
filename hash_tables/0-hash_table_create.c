@@ -16,7 +16,6 @@ hash_table_t *hash_table_create(unsigned long int size)
 
 	ht->size = size;
 
-	/* نستخدم calloc لتهيئة المصفوفة إلى NULL تلقائياً */
 	ht->array = calloc(size, sizeof(hash_node_t *));
 	if (ht->array == NULL)
 	{
