@@ -23,14 +23,14 @@ int store_add(store_t *st, session_t *s) {
     cur = st->head;
     while (cur) {
         if (cur->sess && cur->sess->id && strcmp(cur->sess->id, s->id) == 0) {
-            session_destroy(s); // تم الإصلاح: تحرير الجلسة المكررة لمنع التسريب
+            session_destroy(s);
             return 0;
         }
         cur = cur->next;
     }
     n = node_create(s);
     if (!n) {
-        session_destroy(s); // تم الإصلاح: تحرير الجلسة إذا فشل إنشاء العقدة
+        session_destroy(s);
         return 0;
     }
     n->next = st->head;
@@ -64,9 +64,9 @@ int store_delete(store_t *st, const char *id, session_t **out) {
             else st->head = cur->next;
             
             if (out) {
-                *out = cur->sess; // إذا طلب المستدعي الجلسة، نعطيه إياها بدون تحرير
+                *out = cur->sess;
             } else {
-                session_destroy(cur->sess); // إذا لم يطلبها، نحررها
+                session_destroy(cur->sess);
             }
             free(cur);
             return 1;

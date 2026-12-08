@@ -10,7 +10,7 @@ session_t *session_create(const char *id, unsigned int uid, const unsigned char 
     s = (session_t *)malloc(sizeof(*s));
     if (!s) return NULL;
 
-    s->id = strdup(id); // تم الإصلاح: نسخ النص وليس المؤشر
+    s->id = strdup(id);
     if (!s->id) {
         free(s);
         return NULL;
@@ -20,7 +20,7 @@ session_t *session_create(const char *id, unsigned int uid, const unsigned char 
     if (data_len > 0) {
         s->data = (unsigned char *)malloc(data_len);
         if (!s->data) {
-            free(s->id); // تم الإصلاح: تحرير id قبل الخروج
+            free(s->id);
             free(s);
             return NULL;
         }
@@ -46,7 +46,7 @@ int session_set_data(session_t *s, const unsigned char *data, size_t data_len) {
         return 1;
     }
     tmp = (unsigned char *)realloc(s->data, data_len);
-    if (!tmp) { // تم الإصلاح: فحص tmp قبل الإسناد
+    if (!tmp) {
         return 0;
     }
     s->data = tmp;
